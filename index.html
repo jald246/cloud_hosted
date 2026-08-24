@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appwrite Private Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@26.2.0"></script>
+</head>
+<body>
+
+    <main class="container">
+        <div id="authView" class="auth-card">
+            <h2>Appwrite Movie Tracker</h2>
+            <p class="subtitle">Please login or create an account</p>
+            
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="name@example.com" required />
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required />
+            </div>
+
+            <div class="button-group">
+                <button id="loginBtn" class="btn-primary">Log In</button>
+                <button id="registerBtn" class="btn-secondary">Sign Up</button>
+            </div>
+        </div>
+
+        <div id="dashboardView" class="auth-card hidden">
+            <div class="dashboard-header">
+                <div>
+                    <h2>My Watchlist</h2>
+                    <p id="userEmailDisplay" class="user-email"></p>
+                </div>
+                <button id="logoutBtn" class="btn-danger-sm">Log Out</button>
+            </div>
+            
+            <!-- Movie Entry Form -->
+            <div class="movie-form">
+                <div class="input-group">
+                    <label for="movieTitle">Movie Title</label>
+                    <input type="text" id="movieTitle" placeholder="e.g., Inception" />
+                </div>
+                
+                <div class="form-row">
+                    <div class="input-group rating-group">
+                        <label for="movieRating">Rating (1-5)</label>
+                        <select id="movieRating">
+                            <option value="">--</option>
+                            <option value="1">⭐</option>
+                            <option value="2">⭐⭐</option>
+                            <option value="3">⭐⭐⭐</option>
+                            <option value="4">⭐⭐⭐⭐</option>
+                            <option value="5">⭐⭐⭐⭐⭐</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="movieWatched" />
+                            <span class="checkbox-label">Watched</span>
+                        </label>
+                    </div>
+                    
+                    <button id="addMovieBtn" class="btn-primary form-submit-btn">Save Movie</button>
+                </div>
+            </div>
+
+            <div class="list-container">
+                <h3>Saved Movies</h3>
+                <ul id="movieList"></ul>
+            </div>
+        </div>
+
+        <p id="statusMessage"></p>
+    </main>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
