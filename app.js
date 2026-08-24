@@ -2,14 +2,14 @@ const { Client, Account, Databases, Query, ID } = Appwrite;
 const client = new Client();
 
 client
-    .setEndpoint(ENV.APPWRITE_ENDPOINT) 
-    .setProject(ENV.APPWRITE_PROJECT_ID);             // Replace with your real Appwrite Project ID
+    .setEndpoint(ENV.APPWRITE_ENDPOINT)                // Refer to config.js
+    .setProject(ENV.APPWRITE_PROJECT_ID);             // Refer to config.js
 
 const account = new Account(client);
 const databases = new Databases(client);
 
-const DATABASE_ID = ENV.APPWRITE_DATABASE_ID;       // Replace with your real Database ID
-const COLLECTION_ID = ENV.APPWRITE_COLLECTION_ID;   // Replace with your real Collection ID
+const DATABASE_ID = ENV.APPWRITE_DATABASE_ID;       // Refer to config.js
+const COLLECTION_ID = ENV.APPWRITE_COLLECTION_ID;   // Refer to config.js
 
 let currentUserId = null;
 
@@ -75,7 +75,7 @@ loginBtn.addEventListener('click', async () => {
     try {
         await account.createEmailPasswordSession(emailInput.value, passwordInput.value);
         const user = await account.get();
-        currentUserId = user.$id; // Assign ID post authorization
+        currentUserId = user.$id; 
         showDashboard(user.email);
     } catch (error) {
         statusMessage.style.color = "#f87171"; 
